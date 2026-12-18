@@ -176,7 +176,7 @@ def run_program():
     answers = _answers_for(source.read_bytes())
     output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
-        if source.name.endswith(".in"):
+    if source.name.endswith(".in"):
         output_name = source.name[:-3] + ".out"
     else:
         output_name = source.name + ".out"
