@@ -67,7 +67,7 @@ class _MazeSearch:
         """Grow one frontier by a single layer.
 
         Returns the shortest S-E distance if this layer meets the other
-        side, otherwise None.  The whole layer is still processed so the
+        side, otherwise None.  The whole layer is always processed so the
         minimum over all meeting cells is found.
         """
         marks = self.marks
@@ -176,7 +176,10 @@ def run_program():
     answers = _answers_for(source.read_bytes())
     output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
-    output_name = source.name[:-3] + ".out" if source.name.endswith(".in") else source.name + ".out"
+if source.name.endswith(".in"):
+        output_name = source.name[:-3] + ".out"
+    else:
+        output_name = source.name + ".out"
     (output_dir / output_name).write_text(
         "\n".join(answers) + "\n", encoding="ascii"
     )
